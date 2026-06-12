@@ -16,6 +16,8 @@ import java.util.Scanner;
 @RequiredArgsConstructor
 public class MainView {
 
+    // 한글 2컬럼 폭을 반영한 프레임 내부 너비 (터미널 컬럼 기준)
+    private static final int INNER_WIDTH = 66;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final Scanner scanner;
 
@@ -29,25 +31,22 @@ public class MainView {
      */
     public void showHeader(int sampleCount, int totalStock, int orderCount, int queueCount) {
         String now = LocalDateTime.now().format(FORMATTER);
-        String b = AnsiColors.CYAN + "║" + AnsiColors.RESET;
-        System.out.println(AnsiColors.CYAN + "╔" + "═".repeat(62) + "╗" + AnsiColors.RESET);
-        System.out.printf("%s  %s◈ S-SEMI%s  반도체 시료 생산주문관리 시스템  %s%s  %s%n",
-                b, AnsiColors.BOLD_CYAN, AnsiColors.RESET, AnsiColors.DARK_GRAY, now, b);
-        System.out.println(AnsiColors.CYAN + "╠══════════════╦═══════════════╦══════════════╦════════════════╣" + AnsiColors.RESET);
-        System.out.printf("%s  시료 %s%3d종%s  %s  재고 %s%,7d%s  %s  주문 %s%3d건%s  %s  생산 %s%2d건 대기%s  %s%n",
-                b, AnsiColors.BOLD_WHITE, sampleCount, AnsiColors.RESET,
-                b, AnsiColors.BOLD_GREEN, totalStock, AnsiColors.RESET,
-                b, AnsiColors.BOLD_WHITE, orderCount, AnsiColors.RESET,
-                b, queueCount > 0 ? AnsiColors.BOLD_YELLOW : AnsiColors.BOLD_WHITE, queueCount, AnsiColors.RESET, b);
-        System.out.println(AnsiColors.CYAN + "╠" + "═".repeat(62) + "╣" + AnsiColors.RESET);
-        System.out.printf("%s  %s[1]%s 시료 관리          %s[2]%s 시료 주문%s%n",
-                b, AnsiColors.BOLD_WHITE, AnsiColors.RESET, AnsiColors.BOLD_WHITE, AnsiColors.RESET, b);
-        System.out.printf("%s  %s[3]%s 주문 승인/거절     %s[4]%s 모니터링%s%n",
-                b, AnsiColors.BOLD_WHITE, AnsiColors.RESET, AnsiColors.BOLD_WHITE, AnsiColors.RESET, b);
-        System.out.printf("%s  %s[5]%s 생산라인 조회      %s[6]%s 출고 처리    %s[0]%s 종료%s%n",
-                b, AnsiColors.BOLD_WHITE, AnsiColors.RESET, AnsiColors.BOLD_WHITE, AnsiColors.RESET,
-                AnsiColors.BOLD_WHITE, AnsiColors.RESET, b);
-        System.out.println(AnsiColors.CYAN + "╚" + "═".repeat(62) + "╝" + AnsiColors.RESET);
+        String c = AnsiColors.CYAN;
+        String r = AnsiColors.RESET;
+
+        System.out.println(c + "╔" + "═".repeat(INNER_WIDTH) + "╗" + r);
+        System.out.println(row(
+                "  " + AnsiColors.BOLD_CYAN + "◈ S-SEMI" + r
+                + "   반도체 시료 생산주문관리 시스템   "
+                + AnsiColors.DARK_GRAY + now + r + "   "));
+        System.out.println(c + "╠" + "═".repeat(14) + "╦" + "═".repeat(16)
+                + "╦" + "═".repeat(14) + "╦" + "═".repeat(19) + "╣" + r);
+        System.out.println(row(statsRow(sampleCount, totalStock, orderCount, queueCount)));
+        System.out.println(c + "╠" + "═".repeat(INNER_WIDTH) + "╣" + r);
+        System.out.println(row(menuItem("[1]") + " 시료 관리          " + menuItem("[2]") + " 시료 주문"));
+        System.out.println(row(menuItem("[3]") + " 주문 승인/거절     " + menuItem("[4]") + " 모니터링"));
+        System.out.println(row(menuItem("[5]") + " 생산라인 조회      " + menuItem("[6]") + " 출고 처리    " + menuItem("[0]") + " 종료"));
+        System.out.println(c + "╚" + "═".repeat(INNER_WIDTH) + "╝" + r);
         System.out.print("  " + AnsiColors.BOLD_CYAN + "▶ " + AnsiColors.RESET);
     }
 
@@ -66,5 +65,30 @@ public class MainView {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    /** ANSI 코드를 포함한 content를 INNER_WIDTH 폭에 맞춰 패딩 후 ║ 테두리로 감싼다. */
+    private String row(String content) {
+        int visWidth = AnsiColors.terminalWidth(AnsiColors.stripAnsi(content));
+        int pad = Math.max(0, INNER_WIDTH - visWidth);
+        return AnsiColors.CYAN + "║" + AnsiColors.RESET
+                + content
+                + " ".repeat(pad)
+                + AnsiColors.CYAN + "║" + AnsiColors.RESET;
+    }
+
+    /** 4열 통계 행 내부 콘텐츠 조립 (각 열 너비: 14, 16, 14, 19 터미널 컬럼) */
+    private String statsRow(int sampleCount, int totalStock, int orderCount, int queueCount) {
+        String sep   = AnsiColors.CYAN + "║" + AnsiColors.RESET;
+        String c1    = String.format("  시료 %s%3d종%s  ", AnsiColors.BOLD_WHITE,  sampleCount, AnsiColors.RESET);
+        String c2    = String.format("  재고 %s%,7d%s  ", AnsiColors.BOLD_GREEN,   totalStock,  AnsiColors.RESET);
+        String c3    = String.format("  주문 %s%3d건%s  ", AnsiColors.BOLD_WHITE,  orderCount,  AnsiColors.RESET);
+        String qClr  = queueCount > 0 ? AnsiColors.BOLD_YELLOW : AnsiColors.BOLD_WHITE;
+        String c4    = String.format("  생산 %s%2d건 대기%s   ", qClr,             queueCount,  AnsiColors.RESET);
+        return c1 + sep + c2 + sep + c3 + sep + c4;
+    }
+
+    private String menuItem(String key) {
+        return "  " + AnsiColors.BOLD_WHITE + key + AnsiColors.RESET;
     }
 }
