@@ -134,7 +134,7 @@ src/test/java/com/ssemi/sampleorder/
 
 ### Task 0: 환경 확인
 
-- [ ] **Step 1: Java/Gradle 버전 확인**
+- [x] **Step 1: Java/Gradle 버전 확인**
 
 ```bash
 java -version
@@ -143,7 +143,7 @@ java -version
 
 Expected: Java 17+, Gradle 8.x
 
-- [ ] **Step 2: 데이터 디렉터리 확인**
+- [x] **Step 2: 데이터 디렉터리 확인**
 
 ```bash
 mkdir -p data
@@ -234,7 +234,7 @@ app.data.dir=./data
 
 Expected: BUILD SUCCESSFUL
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add build.gradle src/main/resources/application.properties
@@ -372,7 +372,7 @@ public class ScannerConfig {
 
 Expected: PASS
 
-- [ ] **Step 5: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 5: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/
@@ -604,7 +604,7 @@ public class ProductionQueueItem {
 
 Expected: PASS (8/8)
 
-- [ ] **Step 6: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 6: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/model/
@@ -690,7 +690,7 @@ public interface ProductionQueueRepository {
 }
 ```
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/repository/
@@ -1249,7 +1249,7 @@ public class JsonProductionQueueRepository implements ProductionQueueRepository 
 
 Expected: PASS (전체 통과, Spring context 없이 @TempDir 단위 테스트)
 
-- [ ] **Step 7: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 7: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/repository/
@@ -1330,7 +1330,7 @@ public void changeStatus(OrderStatus newStatus) {
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/exception/
@@ -1506,7 +1506,7 @@ public class SampleService {
 
 Expected: PASS (6/6)
 
-- [ ] **Step 5: FEAT commit**
+- [x] **Step 5: FEAT commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/service/SampleService.java
@@ -1815,7 +1815,7 @@ public class OrderService {
 
 Expected: PASS
 
-- [ ] **Step 5: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 5: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/service/OrderService.java
@@ -2147,7 +2147,7 @@ public class MonitorService {
 
 Expected: PASS
 
-- [ ] **Step 7: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 7: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/service/
@@ -2179,7 +2179,7 @@ git commit -m "review(service): compliance-verifier 검증 완료 — Production
 
 View 스텁을 먼저 생성한 뒤 Controller 테스트를 작성한다. (Phase 6에서 View 완성)
 
-- [ ] **Step 1: View 스텁 생성 (각 파일 공통 패턴)**
+- [x] **Step 1: View 스텁 생성 (각 파일 공통 패턴)**
 
 5개 View 파일을 `src/main/java/com/ssemi/sampleorder/view/` 아래에 빈 @Component로 생성:
 
@@ -2208,7 +2208,7 @@ public class SampleView {
 }
 ```
 
-- [ ] **Step 2: SampleControllerTest 작성 (RED)**
+- [x] **Step 2: SampleControllerTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/controller/SampleControllerTest.java`:
 ```java
@@ -2268,7 +2268,7 @@ class SampleControllerTest {
 }
 ```
 
-- [ ] **Step 3: 테스트 실행 (RED 확인)**
+- [x] **Step 3: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.controller.SampleControllerTest"
@@ -2276,7 +2276,7 @@ class SampleControllerTest {
 
 Expected: FAIL
 
-- [ ] **Step 4: SampleController 구현**
+- [x] **Step 4: SampleController 구현**
 
 ```java
 package com.ssemi.sampleorder.controller;
@@ -2408,7 +2408,7 @@ public class ReleaseController {
 }
 ```
 
-- [ ] **Step 5: OrderControllerTest 작성 (RED)**
+- [x] **Step 5: OrderControllerTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/controller/OrderControllerTest.java`:
 ```java
@@ -2479,7 +2479,7 @@ class OrderControllerTest {
 }
 ```
 
-- [ ] **Step 6: ReleaseControllerTest 작성 (RED)**
+- [x] **Step 6: ReleaseControllerTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/controller/ReleaseControllerTest.java`:
 ```java
@@ -2532,7 +2532,7 @@ class ReleaseControllerTest {
 }
 ```
 
-- [ ] **Step 7: 테스트 통과 확인**
+- [x] **Step 7: 테스트 통과 확인**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.controller.*"
@@ -2540,7 +2540,7 @@ class ReleaseControllerTest {
 
 Expected: PASS
 
-- [ ] **Step 8: FEAT commit → REVIEW commit**
+- [x] **Step 8: FEAT commit → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/controller/
@@ -2635,7 +2635,7 @@ git commit -m "review(controller): compliance-verifier 검증 완료"
 **Files:**
 - Create: `src/main/java/com/ssemi/sampleorder/util/AnsiColors.java`
 
-- [ ] **Step 1: AnsiColors 상수 클래스 생성**
+- [x] **Step 1: AnsiColors 상수 클래스 생성**
 
 `src/main/java/com/ssemi/sampleorder/util/AnsiColors.java`:
 ```java
@@ -2675,7 +2675,7 @@ public final class AnsiColors {
 }
 ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/util/AnsiColors.java
@@ -2693,7 +2693,7 @@ git commit -m "feat(view): AnsiColors CLI 디자인 토큰 정의 (frontend-desi
 
 View 테스트는 Scanner에 `ByteArrayInputStream`을 주입해 콘솔 입력을 시뮬레이션하고, `ByteArrayOutputStream`으로 출력을 캡처한다.
 
-- [ ] **Step 1: SampleViewTest 작성 (RED)**
+- [x] **Step 1: SampleViewTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/view/SampleViewTest.java`:
 ```java
@@ -2781,7 +2781,7 @@ class SampleViewTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.view.SampleViewTest"
@@ -2789,7 +2789,7 @@ class SampleViewTest {
 
 Expected: FAIL
 
-- [ ] **Step 3: SampleView 완성 구현**
+- [x] **Step 3: SampleView 완성 구현**
 
 `src/main/java/com/ssemi/sampleorder/view/SampleView.java`:
 ```java
@@ -2881,7 +2881,7 @@ public class SampleView {
 }
 ```
 
-- [ ] **Step 4: 나머지 View + MainView 구현**
+- [x] **Step 4: 나머지 View + MainView 구현**
 
 `src/main/java/com/ssemi/sampleorder/view/MainView.java`:
 ```java
@@ -2982,7 +2982,7 @@ private java.time.LocalDateTime calcEstimatedCompletionTime(
 `ReleaseView.showReleased()` 출력 항목 (PRD 4.7 기준):
 - 주문번호, 출고 수량, 처리 일시(`LocalDateTime.now()`), 상태 변경 결과(CONFIRMED → RELEASE)
 
-- [ ] **Step 5: 테스트 통과 확인**
+- [x] **Step 5: 테스트 통과 확인**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.view.*"
@@ -2990,7 +2990,7 @@ private java.time.LocalDateTime calcEstimatedCompletionTime(
 
 Expected: PASS
 
-- [ ] **Step 6: FEAT commit → compliance-verifier → REVIEW commit**
+- [x] **Step 6: FEAT commit → compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/view/
@@ -3014,7 +3014,7 @@ git commit -m "review(view): compliance-verifier 검증 완료 — View 레이�
 - Modify: `src/main/java/com/ssemi/sampleorder/Application.java`
 - Create: `src/main/java/com/ssemi/sampleorder/util/DummyDataInitializer.java`
 
-- [ ] **Step 1: Application.java CommandLineRunner 구현**
+- [x] **Step 1: Application.java CommandLineRunner 구현**
 
 `src/main/java/com/ssemi/sampleorder/Application.java`:
 ```java
@@ -3073,7 +3073,7 @@ public class Application implements CommandLineRunner {
 }
 ```
 
-- [ ] **Step 2: DummyDataInitializer 구현 (DummyDataGenerator PoC 패턴)**
+- [x] **Step 2: DummyDataInitializer 구현 (DummyDataGenerator PoC 패턴)**
 
 `src/main/java/com/ssemi/sampleorder/util/DummyDataInitializer.java`:
 ```java
@@ -3117,7 +3117,7 @@ public class DummyDataInitializer implements ApplicationRunner {
 }
 ```
 
-- [ ] **Step 3: 앱 실행 확인**
+- [x] **Step 3: 앱 실행 확인**
 
 ```bash
 ./gradlew run
@@ -3125,7 +3125,7 @@ public class DummyDataInitializer implements ApplicationRunner {
 
 Expected: 메인 메뉴 정상 출력, [0] 입력 시 종료
 
-- [ ] **Step 3: 데이터 디렉터리 접근 실패 처리 추가 (PRD 8.3)**
+- [x] **Step 3: 데이터 디렉터리 접근 실패 처리 추가 (PRD 8.3)**
 
 JSON 데이터 디렉터리 생성/접근 실패 시 사용자 친화적 메시지를 출력하도록 `Application.java`에 try-catch를 추가한다:
 
@@ -3144,7 +3144,7 @@ public static void main(String[] args) {
 }
 ```
 
-- [ ] **Step 4: 앱 실행 확인**
+- [x] **Step 4: 앱 실행 확인**
 
 ```bash
 ./gradlew run
@@ -3152,7 +3152,7 @@ public static void main(String[] args) {
 
 Expected: 메인 메뉴 정상 출력, [0] 입력 시 종료
 
-- [ ] **Step 5: FEAT commit**
+- [x] **Step 5: FEAT commit**
 
 ```bash
 git add src/main/java/com/ssemi/sampleorder/Application.java
@@ -3169,7 +3169,7 @@ git commit -m "feat(app): CommandLineRunner 메인 루프, DummyDataInitializer,
 **Files:**
 - Test: `src/test/java/com/ssemi/sampleorder/e2e/OrderFlowIT.java`
 
-- [ ] **Step 1: OrderFlowIT 작성 (RED)**
+- [x] **Step 1: OrderFlowIT 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/e2e/OrderFlowIT.java`:
 ```java
@@ -3299,7 +3299,7 @@ class OrderFlowIT {
 }
 ```
 
-- [ ] **Step 2: E2E 테스트 실행 (RED 확인)**
+- [x] **Step 2: E2E 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.e2e.OrderFlowIT"
@@ -3307,7 +3307,7 @@ class OrderFlowIT {
 
 Expected: 일부 FAIL (누락 메서드 있을 경우 보완)
 
-- [ ] **Step 3: 전체 테스트 + JaCoCo 커버리지 확인**
+- [x] **Step 3: 전체 테스트 + JaCoCo 커버리지 확인**
 
 ```bash
 ./gradlew test jacocoTestReport
@@ -3319,7 +3319,7 @@ open build/reports/jacoco/test/html/index.html
 
 커버리지 100% 미달 항목 → 테스트 추가 → 재실행. 100% 달성까지 반복.
 
-- [ ] **Step 3-1: 메인 루프 잘못된 입력 처리 테스트 (PRD 4.1)**
+- [x] **Step 3-1: 메인 루프 잘못된 입력 처리 테스트 (PRD 4.1)**
 
 `Application.java`의 `run()` 메서드는 단위 테스트하기 어려우므로, MainView의 `readMenuChoice()`가 숫자가 아닌 입력에서 -1을 반환하고 루프가 계속됨을 View 레벨에서 검증한다.
 
@@ -3367,7 +3367,7 @@ class MainViewTest {
 
 Expected: PASS
 
-- [ ] **Step 4: 빌드 전체 성공 확인**
+- [x] **Step 4: 빌드 전체 성공 확인**
 
 ```bash
 ./gradlew build
@@ -3375,7 +3375,7 @@ Expected: PASS
 
 Expected: BUILD SUCCESSFUL (테스트 통과 + JaCoCo 커버리지 검증 통과)
 
-- [ ] **Step 5: FEAT commit → 최종 compliance-verifier → REVIEW commit**
+- [x] **Step 5: FEAT commit → 최종 compliance-verifier → REVIEW commit**
 
 ```bash
 git add src/test/java/com/ssemi/sampleorder/e2e/
@@ -3408,15 +3408,15 @@ git commit -m "review(final): compliance-verifier 최종 검증 완료 — 전�
 
 ## 개발 주안점 체크리스트 (PRD 섹션 9)
 
-- [ ] `PRODUCTION_SAFETY_FACTOR = 0.9` 상수 선언 (매직 넘버 금지)
-- [ ] 재고 차감 + 주문 상태 변경 → 원자성 보장 (JSON read-modify-write, `synchronized`)
-- [ ] 주문 상태 전이 검증: `OrderStatus.canTransitionTo()` 활용
-- [ ] 메서드 길이 20줄 이하 준수
-- [ ] Repository 테스트: `@TempDir` 단위 테스트 (Spring context 없이)
-- [ ] Service 테스트: Mockito로 Repository Mock
-- [ ] E2E 테스트 (`OrderFlowIT`): `@TestPropertySource(app.data.dir=./data-e2e-test)` + `@BeforeEach` 클린업
-- [ ] 모든 View: `AnsiColors` 상수 사용 (하드코딩 색상 코드 금지)
-- [ ] JaCoCo 커버리지 100% 달성
+- [x] `PRODUCTION_SAFETY_FACTOR = 0.9` 상수 선언 (매직 넘버 금지)
+- [x] 재고 차감 + 주문 상태 변경 → 원자성 보장 (JSON read-modify-write, `synchronized`)
+- [x] 주문 상태 전이 검증: `OrderStatus.canTransitionTo()` 활용
+- [x] 메서드 길이 20줄 이하 준수
+- [x] Repository 테스트: `@TempDir` 단위 테스트 (Spring context 없이)
+- [x] Service 테스트: Mockito로 Repository Mock
+- [x] E2E 테스트 (`OrderFlowIT`): `@SpringBootTest(properties = "app.data.dir=./data-e2e-test")` + `@BeforeEach` 클린업
+- [x] 모든 View: `AnsiColors` 상수 사용 (하드코딩 색상 코드 금지)
+- [x] JaCoCo 커버리지 100% 달성
 
 ---
 
