@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * 생산 큐 도메인 비즈니스 로직 서비스.
@@ -43,5 +44,13 @@ public class ProductionService {
      */
     public List<ProductionQueueItem> getQueue() {
         return queueRepository.findAllOrderedByQueuedAt();
+    }
+
+    /**
+     * 현재 생산 중인 최선두 큐 항목을 반환한다.
+     * 큐가 비어있으면 {@code Optional.empty()}를 반환한다.
+     */
+    public Optional<ProductionQueueItem> getCurrentItem() {
+        return queueRepository.peek();
     }
 }
