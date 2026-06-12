@@ -52,7 +52,7 @@ public class SampleView {
 
     /**
      * 시료 관리 서브 메뉴 선택값을 입력받는다.
-     * 숫자가 아닌 입력 시 -1을 반환한다.
+     * 숫자가 아닌 입력 또는 입력 스트림 종료 시 -1을 반환한다.
      *
      * @return 선택한 메뉴 번호 (파싱 실패 시 -1)
      */
@@ -61,6 +61,9 @@ public class SampleView {
         System.out.println("  [1] 시료 등록   [2] 목록 조회   [3] 검색");
         System.out.print(AnsiColors.BOLD_CYAN + "  ▶ " + AnsiColors.RESET);
         try {
+            if (!scanner.hasNextLine()) {
+                return -1;
+            }
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
             return -1;

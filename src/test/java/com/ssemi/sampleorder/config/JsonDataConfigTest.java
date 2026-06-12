@@ -6,14 +6,20 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 
 import java.nio.file.Path;
+import java.util.Scanner;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @DisplayName("JsonDataConfig 빈 구성 테스트")
 class JsonDataConfigTest {
+
+    /** CommandLineRunner 루프 즉시 종료를 위한 Mock Scanner (hasNextLine() → false → 종료) */
+    @MockBean
+    Scanner scanner;
 
     @Autowired
     ObjectMapper objectMapper;

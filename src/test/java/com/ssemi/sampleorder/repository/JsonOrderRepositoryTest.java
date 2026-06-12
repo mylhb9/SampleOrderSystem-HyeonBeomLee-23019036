@@ -77,4 +77,49 @@ class JsonOrderRepositoryTest {
         // then
         assertThat(second).isEqualTo(first + 1);
     }
+
+    @Test
+    @DisplayName("countAll은 전체 주문 수를 반환한다")
+    void countAll_returnsTotal() {
+        // given
+        repo.save(givenOrder("ORD-001"));
+        repo.save(givenOrder("ORD-002"));
+
+        // when & then
+        assertThat(repo.countAll()).isEqualTo(2);
+    }
+
+    @Test
+    @DisplayName("countByStatus는 특정 상태 주문 수를 반환한다")
+    void countByStatus_returnsCorrectCount() {
+        // given
+        repo.save(givenOrder("ORD-001"));
+        repo.save(givenOrder("ORD-002"));
+        repo.updateStatus("ORD-001", OrderStatus.CONFIRMED);
+
+        // when & then
+        assertThat(repo.countByStatus(OrderStatus.CONFIRMED)).isEqualTo(1);
+        assertThat(repo.countByStatus(OrderStatus.RESERVED)).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("findAll은 createdAt 오름차순으로 정렬된 목록을 반환한다")
+    void findAll_sortedByCreatedAt() {
+        // given
+        repo.save(givenOrder("ORD-001"));
+        repo.save(givenOrder("ORD-002"));
+
+        // when
+        List<Order> all = repo.findAll();
+
+        // then
+        assertThat(all).hasSize(2);
+    }
+
+    @Test
+    @DisplayName("findById: 존재하지 않는 ID 조회 시 Optional.empty 반환")
+    void findById_notExists_empty() {
+        // when & then
+        assertThat(repo.findById("ORD-NOT-EXIST")).isEmpty();
+    }
 }

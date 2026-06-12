@@ -87,4 +87,75 @@ class SampleControllerTest {
         // then
         then(sampleView).should().showSampleList(anyList());
     }
+
+    @Test
+    @DisplayName("search: 키워드 입력 후 검색 결과를 View에 전달")
+    void search_callsSearchAndShowResult() {
+        // given
+        given(sampleView.inputSearchKeyword()).willReturn("웨이퍼");
+        given(sampleService.search("웨이퍼")).willReturn(List.of(sample));
+
+        // when
+        sampleController.search();
+
+        // then
+        then(sampleService).should().search("웨이퍼");
+        then(sampleView).should().showSearchResult(anyList());
+    }
+
+    @Test
+    @DisplayName("showMenu: 선택값 1이면 register 호출")
+    void showMenu_choice1_callsRegister() {
+        // given
+        given(sampleView.readSubMenuChoice()).willReturn(1);
+        given(sampleView.inputSample()).willReturn(sample);
+
+        // when
+        sampleController.showMenu();
+
+        // then
+        then(sampleService).should().register(sample);
+    }
+
+    @Test
+    @DisplayName("showMenu: 선택값 2이면 listAll 호출")
+    void showMenu_choice2_callsListAll() {
+        // given
+        given(sampleView.readSubMenuChoice()).willReturn(2);
+        given(sampleService.findAll()).willReturn(List.of(sample));
+
+        // when
+        sampleController.showMenu();
+
+        // then
+        then(sampleView).should().showSampleList(anyList());
+    }
+
+    @Test
+    @DisplayName("showMenu: 선택값 3이면 search 호출")
+    void showMenu_choice3_callsSearch() {
+        // given
+        given(sampleView.readSubMenuChoice()).willReturn(3);
+        given(sampleView.inputSearchKeyword()).willReturn("웨이퍼");
+        given(sampleService.search(anyString())).willReturn(List.of(sample));
+
+        // when
+        sampleController.showMenu();
+
+        // then
+        then(sampleService).should().search("웨이퍼");
+    }
+
+    @Test
+    @DisplayName("showMenu: 잘못된 선택값이면 에러 메시지 출력")
+    void showMenu_invalidChoice_showsError() {
+        // given
+        given(sampleView.readSubMenuChoice()).willReturn(99);
+
+        // when
+        sampleController.showMenu();
+
+        // then
+        then(sampleView).should().showError(anyString());
+    }
 }

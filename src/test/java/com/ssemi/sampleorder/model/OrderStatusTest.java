@@ -57,4 +57,22 @@ class OrderStatusTest {
             assertThat(OrderStatus.REJECTED.canTransitionTo(next)).isFalse();
         }
     }
+
+    @Test
+    @DisplayName("PRODUCING → RELEASE 금지")
+    void producing_to_release_forbidden() {
+        assertThat(OrderStatus.PRODUCING.canTransitionTo(OrderStatus.RELEASE)).isFalse();
+    }
+
+    @Test
+    @DisplayName("PRODUCING → 모든 상태 중 CONFIRMED만 허용")
+    void producing_onlyConfirmedAllowed() {
+        for (OrderStatus next : OrderStatus.values()) {
+            if (next == OrderStatus.CONFIRMED) {
+                assertThat(OrderStatus.PRODUCING.canTransitionTo(next)).isTrue();
+            } else {
+                assertThat(OrderStatus.PRODUCING.canTransitionTo(next)).isFalse();
+            }
+        }
+    }
 }

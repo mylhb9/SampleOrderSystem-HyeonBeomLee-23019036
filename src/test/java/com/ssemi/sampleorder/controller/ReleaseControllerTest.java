@@ -15,8 +15,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.BDDMockito.willThrow;
 
 @DisplayName("ReleaseController 단위 테스트")
 class ReleaseControllerTest {
@@ -73,5 +75,20 @@ class ReleaseControllerTest {
         // then
         then(orderService).should().release("ORD-20260612-0001");
         then(releaseView).should().showReleased(any(Order.class));
+    }
+
+    @Test
+    @DisplayName("processRelease: 출고 처리 중 예외 발생 시 View에 에러 출력")
+    void processRelease_exceptionOnRelease_showsError() {
+        // given
+        given(orderService.findByStatus(OrderStatus.CONFIRMED)).willReturn(List.of(givenConfirmedOrder()));
+        given(releaseView.inputReleaseChoice(1)).willReturn(1);
+        willThrow(new RuntimeException("출고 처리 오류")).given(orderService).release(anyString());
+
+        // when
+        releaseController.processRelease();
+
+        // then
+        then(releaseView).should().showError("출고 처리 오류");
     }
 }

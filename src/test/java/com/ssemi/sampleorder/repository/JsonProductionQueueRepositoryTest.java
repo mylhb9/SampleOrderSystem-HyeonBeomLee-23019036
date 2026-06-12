@@ -78,4 +78,11 @@ class JsonProductionQueueRepositoryTest {
         // then
         assertThat(repo.countAll()).isZero();
     }
+
+    @Test
+    @DisplayName("큐가 비어있으면 peek은 Optional.empty를 반환한다")
+    void peek_emptyQueue_returnsEmpty() {
+        // when & then
+        assertThat(repo.peek()).isEmpty();
+    }
 }

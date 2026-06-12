@@ -107,4 +107,31 @@ class JsonSampleRepositoryTest {
         // when & then
         assertThat(repo.sumAllStock()).isEqualTo(200);
     }
+
+    @Test
+    @DisplayName("findAll은 sampleId 오름차순으로 정렬된 목록을 반환한다")
+    void findAll_sortedBySampleId() {
+        // given
+        repo.save(givenSample("S-002"));
+        repo.save(givenSample("S-001"));
+
+        // when
+        var all = repo.findAll();
+
+        // then
+        assertThat(all).hasSize(2);
+        assertThat(all.get(0).getSampleId()).isEqualTo("S-001");
+        assertThat(all.get(1).getSampleId()).isEqualTo("S-002");
+    }
+
+    @Test
+    @DisplayName("countAll은 전체 시료 수를 반환한다")
+    void countAll_returnsTotal() {
+        // given
+        repo.save(givenSample("S-001"));
+        repo.save(givenSample("S-002"));
+
+        // when & then
+        assertThat(repo.countAll()).isEqualTo(2);
+    }
 }

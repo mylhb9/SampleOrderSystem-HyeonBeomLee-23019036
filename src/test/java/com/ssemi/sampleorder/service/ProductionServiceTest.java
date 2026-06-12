@@ -67,4 +67,14 @@ class ProductionServiceTest {
         given(queueRepository.findAllOrderedByQueuedAt()).willReturn(items);
         assertThat(productionService.getQueue()).hasSize(1);
     }
+
+    @Test @DisplayName("getCurrentItem은 큐의 최선두 항목을 반환한다")
+    void getCurrentItem_returnsHead() {
+        ProductionQueueItem item = ProductionQueueItem.builder()
+                .orderId("ORD-001").sampleId("S-001")
+                .deficitQty(10).actualProdQty(12).estimatedMinutes(12.0)
+                .queuedAt(LocalDateTime.now()).build();
+        given(queueRepository.peek()).willReturn(java.util.Optional.of(item));
+        assertThat(productionService.getCurrentItem()).isPresent();
+    }
 }

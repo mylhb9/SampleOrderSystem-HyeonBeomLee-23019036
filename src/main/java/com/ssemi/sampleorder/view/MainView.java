@@ -53,12 +53,15 @@ public class MainView {
 
     /**
      * 메인 메뉴 선택값을 입력받는다.
-     * 숫자가 아닌 입력 시 -1을 반환한다.
+     * 숫자가 아닌 입력 또는 입력 스트림 종료 시 0(종료)을 반환한다.
      *
-     * @return 선택한 메뉴 번호 (파싱 실패 시 -1)
+     * @return 선택한 메뉴 번호 (파싱 실패 또는 입력 없으면 0)
      */
     public int readMenuChoice() {
         try {
+            if (!scanner.hasNextLine()) {
+                return 0;
+            }
             return Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
             return -1;

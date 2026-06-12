@@ -13,6 +13,7 @@ import org.junit.jupiter.api.*;
 import org.mockito.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.*;
@@ -142,5 +143,42 @@ class OrderServiceTest {
         given(orderRepository.findById("ORD-NOT-EXIST")).willReturn(Optional.empty());
         assertThatThrownBy(() -> orderService.approve("ORD-NOT-EXIST"))
                 .isInstanceOf(OrderNotFoundException.class);
+    }
+
+    @Test @DisplayName("reject: 존재하지 않는 주문 ID 시 OrderNotFoundException")
+    void reject_unknownOrderId_throws() {
+        given(orderRepository.findById("ORD-NOT-EXIST")).willReturn(Optional.empty());
+        assertThatThrownBy(() -> orderService.reject("ORD-NOT-EXIST"))
+                .isInstanceOf(OrderNotFoundException.class);
+    }
+
+    @Test @DisplayName("release: 존재하지 않는 주문 ID 시 OrderNotFoundException")
+    void release_unknownOrderId_throws() {
+        given(orderRepository.findById("ORD-NOT-EXIST")).willReturn(Optional.empty());
+        assertThatThrownBy(() -> orderService.release("ORD-NOT-EXIST"))
+                .isInstanceOf(OrderNotFoundException.class);
+    }
+
+    @Test @DisplayName("findByStatus는 해당 상태 주문 목록을 반환한다")
+    void findByStatus_returnsFilteredList() {
+        given(orderRepository.findByStatus(OrderStatus.RESERVED))
+                .willReturn(List.of(givenReservedOrder(10)));
+        assertThat(orderService.findByStatus(OrderStatus.RESERVED)).hasSize(1);
+    }
+
+    @Test @DisplayName("findAll은 전체 주문 목록을 반환한다")
+    void findAll_returnsAllOrders() {
+        given(orderRepository.findAll())
+                .willReturn(List.of(givenReservedOrder(10), givenReservedOrder(20)));
+        assertThat(orderService.findAll()).hasSize(2);
+    }
+
+    @Test @DisplayName("approve: 시료를 찾을 수 없으면 SampleNotFoundException")
+    void approve_sampleNotFound_throws() {
+        given(orderRepository.findById("ORD-20260612-0001"))
+                .willReturn(Optional.of(givenReservedOrder(10)));
+        given(sampleRepository.findById("S-001")).willReturn(Optional.empty());
+        assertThatThrownBy(() -> orderService.approve("ORD-20260612-0001"))
+                .isInstanceOf(SampleNotFoundException.class);
     }
 }

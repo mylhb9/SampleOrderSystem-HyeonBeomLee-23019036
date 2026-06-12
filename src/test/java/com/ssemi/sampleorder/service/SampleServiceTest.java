@@ -76,5 +76,19 @@ class SampleServiceTest {
                     .willReturn(List.of(givenSample("S-001", 0.9)));
             assertThat(sampleService.search("웨이퍼")).hasSize(1);
         }
+
+        @Test @DisplayName("findAll은 전체 시료 목록을 반환한다")
+        void findAll_returnsList() {
+            given(sampleRepository.findAll())
+                    .willReturn(List.of(givenSample("S-001", 0.9), givenSample("S-002", 0.8)));
+            assertThat(sampleService.findAll()).hasSize(2);
+        }
+
+        @Test @DisplayName("findById: 존재하는 ID 조회 시 해당 시료 반환")
+        void findById_exists_returnsSample() {
+            given(sampleRepository.findById("S-001"))
+                    .willReturn(java.util.Optional.of(givenSample("S-001", 0.9)));
+            assertThat(sampleService.findById("S-001").getSampleId()).isEqualTo("S-001");
+        }
     }
 }
