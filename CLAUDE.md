@@ -4,10 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-**S-Semi 반도체 시료 생산주문관리 시스템** — 콘솔(CLI) 기반의 주문 접수·승인·생산·출고 전 과정 추적 시스템.
+**S-Semi 반도체 시료 생산주문관리 시스템** — Spring Boot 기반 콘솔(CLI) 애플리케이션. 주문 접수·승인·생산·출고 전 과정을 JSON 파일 영속성으로 추적한다.
 
-> 📌 현재 상태: `build.gradle` 기반 프로젝트 골격만 존재. 전체 구현 계획은 `docs/PLAN.md` 참조.
-> 상세 요구사항은 `docs/PRD.md`, 배경은 `docs/TOTAL_PRD.md` 참조.
+상세 요구사항은 `docs/PRD.md`, 전체 배경은 `docs/TOTAL_PRD.md` 참조.
 
 ## 빌드 및 테스트 명령어
 
@@ -27,11 +26,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # 커버리지 리포트 열기 (테스트 실행 후)
 open build/reports/jacoco/test/html/index.html
 
-# 앱 실행 (Spring Boot 설정 완료 후)
+# 앱 실행
 ./gradlew bootRun
 ```
 
-E2E 테스트는 `./data-e2e-test/` 디렉터리를 생성하며, 테스트 종료 후 자동 삭제된다.
+E2E 테스트(`OrderFlowIT`)는 `./data-e2e-test/` 디렉터리를 생성하며 테스트 종료 후 자동 삭제된다.
 
 ## 아키텍처
 
@@ -41,13 +40,16 @@ E2E 테스트는 `./data-e2e-test/` 디렉터리를 생성하며, 테스트 종�
 View → Controller → Service → Repository → JSON 파일 (./data/)
                       ↑
                     model (공유 엔티티)
+
+ProductionScheduler (@Scheduled) → ProductionService (자동 완료 트리거)
 ```
 
 - **View**: 콘솔 입출력 전담. `Scanner` 입력 + `System.out` 출력. `AnsiColors` 상수로만 색상 적용.
 - **Controller**: View↔Service 흐름 위임. 예외 catch 후 `view.showError()`로 전달.
-- **Service**: 도메인 로직 집중 (`@Transactional` 미사용 — DB 없음). 상태 전이·생산량 계산 위치.
+- **Service**: 도메인 로직 집중 (`@Transactional` 미사용). 상태 전이·생산량 계산 위치.
+  - `ProductionScheduler`: 60초마다 큐 최선두 항목의 `estimatedMinutes` 경과 여부 확인 후 자동 완료 처리. `Clock` 빈을 주입받아 테스트에서 시각 제어 가능.
 - **Repository**: 인터페이스 + `impl/` 구현체 분리. `synchronized` read-modify-write로 JSON 파일 원자성 보장.
-- **config**: `JsonDataConfig` (`ObjectMapper` 빈 + `Path dataDir` 빈), `ScannerConfig` (`Scanner` 빈).
+- **config**: `JsonDataConfig` (`ObjectMapper` 빈 + `Path dataDir` 빈 + `Clock` 빈), `ScannerConfig` (`Scanner` 빈).
 - **util**: `AnsiColors` (ANSI 색상 상수), `DummyDataInitializer` (`ApplicationRunner` 기반 초기 데이터).
 - **exception**: `DuplicateSampleIdException`, `SampleNotFoundException`, `OrderNotFoundException`, `InvalidOrderStatusTransitionException`.
 
@@ -73,7 +75,7 @@ Repository 구현체 생성자는 `(ObjectMapper objectMapper, Path dataDir)` �
 RESERVED → CONFIRMED   (승인, 재고 >= 주문수량 → 재고 차감)
 RESERVED → PRODUCING   (승인, 재고 부족 → 생산 큐 자동 등록)
 RESERVED → REJECTED    (거절)
-PRODUCING → CONFIRMED  (생산 완료 처리)
+PRODUCING → CONFIRMED  (생산 완료 처리 — 수동 또는 ProductionScheduler 자동)
 CONFIRMED → RELEASE    (출고 처리)
 ```
 
@@ -82,18 +84,29 @@ CONFIRMED → RELEASE    (출고 처리)
 ### 핵심 계산 공식
 
 ```java
-private static final double PRODUCTION_SAFETY_FACTOR = 0.9; // 매직 넘버 상수화 필수
+private static final double PRODUCTION_SAFETY_FACTOR = 0.9;
 
 // 실 생산량
 int actualProdQty = (int) Math.ceil(deficitQty / (yield * PRODUCTION_SAFETY_FACTOR));
 
-// 총 생산 시간(분) — estimatedMinutes 타입은 double (PRD 7.3의 int는 오류, 7.4 공식 기준)
+// 총 생산 시간(분) — double 타입 (PRD 7.3의 int는 오류, 7.4 공식 기준)
 double estimatedMinutes = avgProdTime * actualProdQty;
 
 // 주문번호
 String orderId = String.format("ORD-%s-%04d",
         LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")), seq);
 ```
+
+### ProductionScheduler 시각 제어
+
+`ProductionScheduler`는 `Clock` 빈을 생성자로 주입받는다. 단위 테스트에서 `Clock.fixed()`로 시각을 고정할 수 있다.
+
+```java
+Clock clock = Clock.fixed(BASE_TIME.plusMinutes(30).toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
+scheduler = new ProductionScheduler(productionService, clock);
+```
+
+E2E 테스트(`OrderFlowIT`)에서는 스케줄러가 자동 실행되지 않도록 `@MockBean ProductionScheduler`로 격리한다.
 
 ## TDD 개발 프로세스
 
@@ -114,7 +127,7 @@ String orderId = String.format("ORD-%s-%04d",
 - 같은 메서드 여러 시나리오는 `@Nested` 클래스로 그룹화.
 - Repository 테스트: `@TempDir` 단위 테스트 (Spring context 불필요).
 - Service 테스트: `MockitoAnnotations.openMocks(this)` + `@Mock` / `@InjectMocks`.
-- E2E 테스트: `@SpringBootTest` + `@TestPropertySource(properties = "app.data.dir=./data-e2e-test")` + `@BeforeEach` 클린업.
+- E2E 테스트: `@SpringBootTest(properties = "app.data.dir=./data-e2e-test")` + `@BeforeEach` 클린업 + `@MockBean ProductionScheduler`.
 
 ## Git 커밋 컨벤션
 
@@ -123,15 +136,8 @@ String orderId = String.format("ORD-%s-%04d",
 ```
 
 - `type`: `feat` / `fix` / `refactor` / `test` / `chore` / `docs` / `review`
-- `scope`: 레이어명 (예: `model`, `repository`, `service`, `controller`, `view`, `config`, `e2e`)
+- `scope`: 레이어명 (예: `model`, `repository`, `service`, `controller`, `view`, `config`, `e2e`, `scheduler`)
 - `subject`: 50자 이내, 마침표 없음
-
-```bash
-# TDD 사이클 커밋 예시
-git commit -m "test(service): OrderService 재고 부족 승인 실패 테스트 작성"
-git commit -m "feat(service): OrderService 재고 부족 시 생산 큐 자동 등록 구현"
-git commit -m "review(service): compliance-verifier 검증 완료 — PRD 4.4.2 기준 충족"
-```
 
 ## Java 코드 규칙 (핵심)
 
