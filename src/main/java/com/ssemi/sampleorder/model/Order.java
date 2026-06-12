@@ -1,5 +1,6 @@
 package com.ssemi.sampleorder.model;
 
+import com.ssemi.sampleorder.exception.InvalidOrderStatusTransitionException;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -10,9 +11,6 @@ import java.time.LocalDateTime;
 /**
  * 주문 도메인 모델.
  * 주문 상태 전이는 changeStatus()를 통해서만 수행한다.
- *
- * NOTE: InvalidOrderStatusTransitionException은 Phase 4에서 커스텀 예외로 교체 예정.
- *       현재는 IllegalStateException을 임시 사용한다.
  */
 @Getter
 @Builder
@@ -39,16 +37,14 @@ public class Order {
 
     /**
      * 주문 상태를 newStatus로 전이한다.
-     * canTransitionTo() 검증 실패 시 IllegalStateException을 던진다.
+     * canTransitionTo() 검증 실패 시 InvalidOrderStatusTransitionException을 던진다.
      *
      * @param newStatus 전이할 목표 상태
-     * @throws IllegalStateException 허용되지 않는 상태 전이인 경우
+     * @throws InvalidOrderStatusTransitionException 허용되지 않는 상태 전이인 경우
      */
     public void changeStatus(OrderStatus newStatus) {
         if (!this.status.canTransitionTo(newStatus)) {
-            throw new IllegalStateException(
-                String.format("허용되지 않는 상태 전이: %s → %s", this.status, newStatus)
-            );
+            throw new InvalidOrderStatusTransitionException(this.status, newStatus);
         }
         this.status = newStatus;
     }
