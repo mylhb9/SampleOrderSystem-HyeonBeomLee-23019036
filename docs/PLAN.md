@@ -162,7 +162,7 @@ JSON 파일 영속성을 사용한다. `./data/` 디렉터리에 `samples.json`,
 - Modify: `build.gradle`
 - Create: `src/main/resources/application.properties`
 
-- [ ] **Step 1: build.gradle 전체 교체**
+- [x] **Step 1: build.gradle 전체 교체**
 
 ```groovy
 plugins {
@@ -218,7 +218,7 @@ jacocoTestCoverageVerification {
 }
 ```
 
-- [ ] **Step 2: application.properties 생성**
+- [x] **Step 2: application.properties 생성**
 
 `src/main/resources/application.properties`:
 ```properties
@@ -226,7 +226,7 @@ spring.main.web-application-type=none
 app.data.dir=./data
 ```
 
-- [ ] **Step 3: 빌드 성공 확인**
+- [x] **Step 3: 빌드 성공 확인**
 
 ```bash
 ./gradlew build -x test
@@ -249,7 +249,7 @@ git commit -m "chore(config): Spring Boot 3.3 + Jackson JSON 영속성 + JaCoCo 
 - Create: `src/main/java/com/ssemi/sampleorder/config/JsonDataConfig.java`
 - Create: `src/main/java/com/ssemi/sampleorder/config/ScannerConfig.java`
 
-- [ ] **Step 1: JsonDataConfigTest 작성 (RED)**
+- [x] **Step 1: JsonDataConfigTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/config/JsonDataConfigTest.java`:
 ```java
@@ -287,7 +287,7 @@ class JsonDataConfigTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.config.JsonDataConfigTest"
@@ -295,7 +295,7 @@ class JsonDataConfigTest {
 
 Expected: FAIL (Application context 없음)
 
-- [ ] **Step 3: Application.java 스텁 + JsonDataConfig + ScannerConfig 생성**
+- [x] **Step 3: Application.java 스텁 + JsonDataConfig + ScannerConfig 생성**
 
 `src/main/java/com/ssemi/sampleorder/Application.java`:
 ```java
@@ -364,7 +364,7 @@ public class ScannerConfig {
 }
 ```
 
-- [ ] **Step 4: 테스트 통과 확인 (GREEN)**
+- [x] **Step 4: 테스트 통과 확인 (GREEN)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.config.JsonDataConfigTest"
@@ -398,7 +398,7 @@ git commit -m "review(config): compliance-verifier 검증 완료 — 기반 설�
 - Create: `src/main/java/com/ssemi/sampleorder/model/ProductionQueueItem.java`
 - Test: `src/test/java/com/ssemi/sampleorder/model/OrderStatusTest.java`
 
-- [ ] **Step 1: OrderStatusTest 작성 (RED)**
+- [x] **Step 1: OrderStatusTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/model/OrderStatusTest.java`:
 ```java
@@ -464,7 +464,7 @@ class OrderStatusTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.model.OrderStatusTest"
@@ -472,7 +472,7 @@ class OrderStatusTest {
 
 Expected: FAIL (OrderStatus 클래스 없음)
 
-- [ ] **Step 3: OrderStatus 구현**
+- [x] **Step 3: OrderStatus 구현**
 
 `src/main/java/com/ssemi/sampleorder/model/OrderStatus.java`:
 ```java
@@ -516,7 +516,7 @@ public enum OrderStatus {
 }
 ```
 
-- [ ] **Step 4: Sample, Order, ProductionQueueItem 구현**
+- [x] **Step 4: Sample, Order, ProductionQueueItem 구현**
 
 `src/main/java/com/ssemi/sampleorder/model/Sample.java`:
 ```java
@@ -596,7 +596,7 @@ public class ProductionQueueItem {
 }
 ```
 
-- [ ] **Step 5: 테스트 통과 확인 (GREEN)**
+- [x] **Step 5: 테스트 통과 확인 (GREEN)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.model.OrderStatusTest"
@@ -629,7 +629,7 @@ git commit -m "review(model): compliance-verifier 검증 완료 — 도메인 �
 - Create: `src/main/java/com/ssemi/sampleorder/repository/OrderRepository.java`
 - Create: `src/main/java/com/ssemi/sampleorder/repository/ProductionQueueRepository.java`
 
-- [ ] **Step 1: SampleRepository 인터페이스**
+- [x] **Step 1: SampleRepository 인터페이스**
 
 ```java
 package com.ssemi.sampleorder.repository;
@@ -650,7 +650,7 @@ public interface SampleRepository {
 }
 ```
 
-- [ ] **Step 2: OrderRepository 인터페이스**
+- [x] **Step 2: OrderRepository 인터페이스**
 
 ```java
 package com.ssemi.sampleorder.repository;
@@ -672,7 +672,7 @@ public interface OrderRepository {
 }
 ```
 
-- [ ] **Step 3: ProductionQueueRepository 인터페이스**
+- [x] **Step 3: ProductionQueueRepository 인터페이스**
 
 ```java
 package com.ssemi.sampleorder.repository;
@@ -709,7 +709,7 @@ git commit -m "feat(repository): SampleRepository, OrderRepository, ProductionQu
 - Test: `src/test/java/com/ssemi/sampleorder/repository/JsonOrderRepositoryTest.java`
 - Test: `src/test/java/com/ssemi/sampleorder/repository/JsonProductionQueueRepositoryTest.java`
 
-- [ ] **Step 1: JsonSampleRepositoryTest 작성 (RED)**
+- [x] **Step 1: JsonSampleRepositoryTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/repository/JsonSampleRepositoryTest.java`:
 ```java
@@ -798,7 +798,7 @@ class JsonSampleRepositoryTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.repository.JsonSampleRepositoryTest"
@@ -806,7 +806,7 @@ class JsonSampleRepositoryTest {
 
 Expected: FAIL (구현체 없음)
 
-- [ ] **Step 3: JsonSampleRepository 구현**
+- [x] **Step 3: JsonSampleRepository 구현**
 
 `src/main/java/com/ssemi/sampleorder/repository/impl/JsonSampleRepository.java`:
 ```java
@@ -915,7 +915,7 @@ public class JsonSampleRepository implements SampleRepository {
 }
 ```
 
-- [ ] **Step 4: JsonOrderRepositoryTest 작성 + JsonOrderRepository 구현**
+- [x] **Step 4: JsonOrderRepositoryTest 작성 + JsonOrderRepository 구현**
 
 `src/test/java/com/ssemi/sampleorder/repository/JsonOrderRepositoryTest.java`:
 ```java
@@ -1094,7 +1094,7 @@ public class JsonOrderRepository implements OrderRepository {
 }
 ```
 
-- [ ] **Step 5: JsonProductionQueueRepositoryTest 작성 + JsonProductionQueueRepository 구현**
+- [x] **Step 5: JsonProductionQueueRepositoryTest 작성 + JsonProductionQueueRepository 구현**
 
 `src/test/java/com/ssemi/sampleorder/repository/JsonProductionQueueRepositoryTest.java`:
 ```java
@@ -1241,7 +1241,7 @@ public class JsonProductionQueueRepository implements ProductionQueueRepository 
 }
 ```
 
-- [ ] **Step 6: Repository 전체 테스트 통과 확인**
+- [x] **Step 6: Repository 전체 테스트 통과 확인**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.repository.*"
@@ -1275,7 +1275,7 @@ git commit -m "review(repository): compliance-verifier 검증 완료 — Reposit
 - Create: `src/main/java/com/ssemi/sampleorder/exception/OrderNotFoundException.java`
 - Create: `src/main/java/com/ssemi/sampleorder/exception/InvalidOrderStatusTransitionException.java`
 
-- [ ] **Step 1: 예외 클래스 4개 생성**
+- [x] **Step 1: 예외 클래스 4개 생성**
 
 ```java
 // DuplicateSampleIdException.java
@@ -1337,6 +1337,7 @@ git add src/main/java/com/ssemi/sampleorder/exception/
 git commit -m "feat(exception): 도메인 커스텀 예외 클래스 4종 추가 (InvalidOrderStatusTransitionException 포함)"
 ```
 
+
 ---
 
 ### Task 7: SampleService
@@ -1345,7 +1346,7 @@ git commit -m "feat(exception): 도메인 커스텀 예외 클래스 4종 추가
 - Create: `src/main/java/com/ssemi/sampleorder/service/SampleService.java`
 - Test: `src/test/java/com/ssemi/sampleorder/service/SampleServiceTest.java`
 
-- [ ] **Step 1: SampleServiceTest 작성 (RED)**
+- [x] **Step 1: SampleServiceTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/service/SampleServiceTest.java`:
 ```java
@@ -1439,7 +1440,7 @@ class SampleServiceTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.SampleServiceTest"
@@ -1447,7 +1448,7 @@ class SampleServiceTest {
 
 Expected: FAIL
 
-- [ ] **Step 3: SampleService 구현**
+- [x] **Step 3: SampleService 구현**
 
 `src/main/java/com/ssemi/sampleorder/service/SampleService.java`:
 ```java
@@ -1497,7 +1498,7 @@ public class SampleService {
 }
 ```
 
-- [ ] **Step 4: 테스트 통과 확인 (GREEN)**
+- [x] **Step 4: 테스트 통과 확인 (GREEN)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.SampleServiceTest"
@@ -1521,7 +1522,7 @@ git commit -m "feat(service): SampleService 시료 등록/조회/검색 구현 (
 - Create: `src/main/java/com/ssemi/sampleorder/service/OrderService.java`
 - Test: `src/test/java/com/ssemi/sampleorder/service/OrderServiceTest.java`
 
-- [ ] **Step 1: OrderServiceTest 작성 (RED)**
+- [x] **Step 1: OrderServiceTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/service/OrderServiceTest.java`:
 ```java
@@ -1700,7 +1701,7 @@ class OrderServiceTest {
 }
 ```
 
-- [ ] **Step 2: 테스트 실행 (RED 확인)**
+- [x] **Step 2: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.OrderServiceTest"
@@ -1708,7 +1709,7 @@ class OrderServiceTest {
 
 Expected: FAIL
 
-- [ ] **Step 3: OrderService 구현**
+- [x] **Step 3: OrderService 구현**
 
 `src/main/java/com/ssemi/sampleorder/service/OrderService.java`:
 ```java
@@ -1806,7 +1807,7 @@ public class OrderService {
 }
 ```
 
-- [ ] **Step 4: 테스트 통과 확인 (GREEN)**
+- [x] **Step 4: 테스트 통과 확인 (GREEN)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.OrderServiceTest"
@@ -1838,7 +1839,7 @@ git commit -m "review(service): compliance-verifier 검증 완료 — OrderServi
 - Test: `src/test/java/com/ssemi/sampleorder/service/ProductionServiceTest.java`
 - Test: `src/test/java/com/ssemi/sampleorder/service/MonitorServiceTest.java`
 
-- [ ] **Step 1: ProductionServiceTest 작성 (RED)**
+- [x] **Step 1: ProductionServiceTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/service/ProductionServiceTest.java`:
 ```java
@@ -1915,7 +1916,7 @@ class ProductionServiceTest {
 }
 ```
 
-- [ ] **Step 2: MonitorServiceTest 작성 (RED)**
+- [x] **Step 2: MonitorServiceTest 작성 (RED)**
 
 `src/test/java/com/ssemi/sampleorder/service/MonitorServiceTest.java`:
 ```java
@@ -2005,7 +2006,7 @@ class MonitorServiceTest {
 }
 ```
 
-- [ ] **Step 3: 테스트 실행 (RED 확인)**
+- [x] **Step 3: 테스트 실행 (RED 확인)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.ProductionServiceTest"
@@ -2014,7 +2015,7 @@ class MonitorServiceTest {
 
 Expected: FAIL
 
-- [ ] **Step 4: ProductionService 구현**
+- [x] **Step 4: ProductionService 구현**
 
 `src/main/java/com/ssemi/sampleorder/service/ProductionService.java`:
 ```java
@@ -2060,7 +2061,7 @@ public class ProductionService {
 }
 ```
 
-- [ ] **Step 5: MonitorService 구현**
+- [x] **Step 5: MonitorService 구현**
 
 `src/main/java/com/ssemi/sampleorder/service/MonitorService.java`:
 ```java
@@ -2138,7 +2139,7 @@ public class MonitorService {
 }
 ```
 
-- [ ] **Step 6: 테스트 통과 확인 (GREEN)**
+- [x] **Step 6: 테스트 통과 확인 (GREEN)**
 
 ```bash
 ./gradlew test --tests "com.ssemi.sampleorder.service.*"
