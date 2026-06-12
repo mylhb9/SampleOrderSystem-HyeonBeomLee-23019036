@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
 
 /**
  * JSON 파일 기반 데이터 영속성 설정
@@ -44,5 +45,10 @@ public class JsonDataConfig {
         Path path = Path.of(dir);
         Files.createDirectories(path);
         return path;
+    }
+
+    @Bean
+    public Clock clock() {
+        return Clock.systemDefaultZone();
     }
 }

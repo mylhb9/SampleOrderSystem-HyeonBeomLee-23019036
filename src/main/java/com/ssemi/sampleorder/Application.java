@@ -14,12 +14,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * S-Semi 반도체 시료 생산주문관리 시스템 진입점.
  * CommandLineRunner를 구현하여 Spring 컨텍스트 초기화 후 CLI 메인 루프를 실행한다.
  */
 @SpringBootApplication
+@EnableScheduling
 @RequiredArgsConstructor
 public class Application implements CommandLineRunner {
 
