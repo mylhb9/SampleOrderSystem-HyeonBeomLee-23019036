@@ -8,6 +8,7 @@ import com.ssemi.sampleorder.repository.SampleRepository;
 import com.ssemi.sampleorder.service.OrderService;
 import com.ssemi.sampleorder.service.ProductionService;
 import com.ssemi.sampleorder.service.SampleService;
+import com.ssemi.sampleorder.service.ProductionScheduler;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -19,6 +20,7 @@ import java.util.Comparator;
 import java.util.Scanner;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mockingDetails;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest(properties = "app.data.dir=./data-e2e-test")
@@ -27,6 +29,9 @@ class OrderFlowIT {
 
     /** CommandLineRunner 루프가 즉시 종료되도록 Scanner를 Mock으로 교체 */
     @MockBean private Scanner scanner;
+
+    /** 스케줄러가 E2E 테스트 도중 자동으로 생산 완료를 트리거하지 않도록 Mock으로 격리 */
+    @MockBean private ProductionScheduler productionScheduler;
 
     @Autowired private SampleService sampleService;
     @Autowired private OrderService orderService;
@@ -156,6 +161,18 @@ class OrderFlowIT {
             // then
             assertThat(orderRepository.findById(order.getOrderId()).get().getStatus())
                     .isEqualTo(OrderStatus.REJECTED);
+        }
+    }
+
+    @Nested
+    @DisplayName("스케줄러 격리 검증")
+    class SchedulerIsolation {
+
+        @Test
+        @DisplayName("E2E 컨텍스트에서 ProductionScheduler는 Mock으로 교체되어 자동 완료를 실행하지 않는다")
+        void scheduler_doesNotAutoComplete_duringProducingState() {
+            // given: 스케줄러가 Mock인지 확인 — 실제 빈이면 테스트 간 간섭 위험
+            assertThat(mockingDetails(productionScheduler).isMock()).isTrue();
         }
     }
 }
